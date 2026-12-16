@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Christmas Card</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+        body {
+            background-color: #78909C;
+            text-align: center;
+        }
+        h1 {
+            color: gold;
+            font-family: 'Great Vibes', cursive;
+            font-size: 64px;
+            font-weight: normal;
+            margin-top: 100px;
+        }
+        .greetings {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .greetings h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            font-weight: normal;
+            color: gold;
+            margin: 0;
+        }
+        .greetings p {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            color: white;
+            letter-spacing: 3px;
+            margin-top: 15px;
+        }
+
+        .scene {
+            position: relative;
+            width: 600px;
+            margin: 0 auto;
+        }
+        .tree {
+            margin: 0 auto;
+            width: 300px;
+            height: 400px;
+            position: relative;
+        }
+        .tree .star {
+            width: 60px;
+            height: 60px;
+            background-color: gold;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            clip-path: polygon( 50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35% );
+        }
+
+        .tree .top {
+            width: 140px;
+            height: 160px;
+            background-color: forestgreen;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .tree .middle {
+            width: 220px;
+            height: 200px;
+            background-color: forestgreen;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .tree .bottom {
+            width: 300px;
+            height: 240px;
+            background-color: forestgreen;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            position: absolute;
+            top: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tree .bauble {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            position: absolute;
+            transform: translateX(-50%);
+            box-shadow: inset -4px -4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .tree .bauble.red {
+            background-color: red;
+            top: 140px;
+            left: 95px;
+        }
+        .tree .bauble.blue {
+            background-color: blue;
+            top: 70px;
+            left: 150px;
+        }
+        .tree .bauble.gold {
+            background-color: gold;
+            top: 135px;
+            left: 150px;
+        }
+
+        .tree svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        @keyframes lightUp {
+            0%, 24.9% {
+                opacity: 1;
+            }
+            25%, 100% {
+                opacity: 0.15;
+            }
+/*            26%, 100% {
+                opacity: 0.2;
+            }*/
+        }
+        .tree svg circle {
+            opacity: 0.15;
+            animation: lightUp 2s steps(1, end) infinite;
+        }
+
+        .trunk {
+            width: 50px;
+            height: 70px;
+            background-color: saddlebrown;
+            margin: 0 auto;
+        }
+
+        .snowman {
+            position: absolute;
+            left: 80%;
+            bottom: 0;
+            width: 120px;
+            height: 220px;
+        }
+        .snowman .hat {
+            position: absolute;
+            top: -30px;
+            left: 35px;
+            z-index: 2;
+        }
+        .snowman .hat-top {
+            width: 50px;
+            height: 40px;
+            background-color: #222;
+        }
+        .snowman .hat-brim {
+            width: 70px;
+            height: 8px;
+            background-color: #222;
+            position: absolute;
+            left: -10px;
+            bottom: 0;
+        }
+        .snowman-head {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background-color: white;
+            border-radius: 50%;
+            left: 27px;
+            top: 0;
+        }
+        .snowman-head .eye {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: black;
+            border-radius: 50%;
+            top: 20px;
+        }
+        .snowman-head .eye.left {
+            left: 15px;
+        }
+        .snowman-head .eye.right {
+            right: 15px;
+        }
+        .snowman-head .nose {
+            position: absolute;
+            width: 25px;
+            height: 12px;
+            background-color: darkorange;
+            clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+            top: 32px;
+            left: 30px;
+        }
+        .snowman-middle {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background-color: white;
+            border-radius: 50%;
+            left: 15px;
+            top: 55px;
+        }
+        .snowman-middle .button {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            background-color: black;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .snowman-middle .button:nth-child(1) {
+            top: 20px;
+        }
+        .snowman-middle .button:nth-child(2) {
+            top: 40px;
+        }
+        .snowman-middle .button:nth-child(3) {
+            top: 60px;
+            z-index: 15;
+        }
+        .snowman-bottom {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            left: 0;
+            top: 120px;
+        }
+
+        .snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 20;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background-color: white;
+            border-radius: 50%;
+            animation: snowfall linear infinite;
+        }
+        @keyframes snowfall {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>
+        Merry Christmas
+    </h1>
+    <div class="scene">
+        <div class="tree">
+            <div class="top"></div>
+            <div class="middle"></div>
+            <div class="bottom"></div>
+            <div class="star"></div>
+            <div class="bauble red"></div>
+            <div class="bauble blue"></div>
+            <div class="bauble gold"></div>
+            <svg width="300" height="450">
+                <path d="M 80 160 Q 150 200 220 160"
+                      stroke="gold"
+                      stroke-width="5"
+                      fill="none" />
+                <path d="M 40 290
+                            Q 100 325 150 290
+                            Q 200 325 260 290"
+                      stroke="gold"
+                      stroke-width="5"
+                      fill="none" />
+                <path d="M 0 400
+                            Q 50 420 100 400
+                            Q 150 420 200 400
+                            Q 250 420 300 400"
+                      stroke="gold"
+                      stroke-width="5"
+                      fill="none" />
+                <!--<circle cx="100" cy="175" r="5" fill="red" />
+                <circle cx="100" cy="175" r="5" fill="yellow" />
+                <circle cx="100" cy="175" r="5" fill="blue" />
+                <circle cx="100" cy="175" r="5" fill="lightgreen" />-->
+            </svg>
+        </div>
+        <div class="trunk"></div>
+        <div class="snowman">
+            <div class="hat">
+                <div class="hat-top"></div>
+                <div class="hat-brim"></div>
+            </div>
+            <div class="snowman-head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+            </div>
+            <div class="snowman-middle">
+                <div class="button"></div>
+                <div class="button"></div>
+                <div class="button"></div>
+            </div>
+            <div class="snowman-bottom"></div>
+        </div>
+    </div>
+    <div class="greetings">
+        <h2>and a Happy New Year!</h2>
+        <p>From the Nav Team</p>
+    </div>
+    <div class="snow"></div>
+    <audio id="christmasMusic" autoplay loop>
+        <source src="christmas.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+        /*
+        * NAV Team Christmas Card
+        * Created by Dr. G
+        * Powered by dread, questionable decisions,
+        * and systems that only work when I'm watching.
+        *
+        * © 2026 Dr. G. All rights reserved.
+        */
+        const tree = document.querySelector(".tree");
+        const svg = document.querySelector(".tree svg");
+        const colors = ["red", "blue", "gold"];
+        const colorOrder = ["red", "blue", "yellow", "lightgreen"];
+        const snow = document.querySelector(".snow");
+        const music = document.getElementById("christmasMusic");
+
+        document.addEventListener("click", function () {
+            if (music.paused) {
+                music.play().catch(function () {
+                    console.log("audio playback was blocked.");
+                })
+            }
+        }, { once: true });
+
+        // svg.addEventListener("click", function (event) {
+        //     const rect = svg.getBoundingClientRect();
+
+        //     const x = Math.round(event.clientX - rect.left);
+        //     const y = Math.round(event.clientY - rect.top);
+
+        //     console.log("x:", x, "y:", y);
+        // });
+
+        const decorations = [
+            { x: 205, y: 150, color: "red" },
+            { x: 150, y: 200, color: "red" },
+            { x: 60, y: 280, color: "blue" },
+            { x: 110, y: 285, color: "red" },
+            { x: 190, y: 285, color: "red" },
+            { x: 240, y: 280, color: "blue" },
+            { x: 150, y: 250, color: "gold" },
+            { x: 150, y: 320, color: "blue" },
+            { x: 90, y: 350, color: "blue" },
+            { x: 210, y: 350, color: "blue" },
+            { x: 20, y: 390, color: "red" },
+            { x: 70, y: 395, color: "blue" },
+            { x: 120, y: 400, color: "gold" },
+            { x: 180, y: 400, color: "gold" },
+            { x: 230, y: 395, color: "blue" },
+            { x: 280, y: 390, color: "red" }
+        ];
+
+        decorations.forEach(function(item) {
+            const bauble = document.createElement("div");
+            bauble.classList.add("bauble", item.color);
+            tree.appendChild(bauble);
+            bauble.style.top = item.y - 10 + "px";
+            bauble.style.left = item.x + "px";
+        });
+
+        const lights = [
+            // Upper tinsel
+            { x: 85, y: 165, color: "red" },
+            { x: 100, y: 165, color: "blue" },
+            { x: 115, y: 175, color: "yellow" },
+            { x: 135, y: 175, color: "lightgreen" },
+            { x: 150, y: 182, color: "red" },
+            { x: 165, y: 175, color: "blue" },
+            { x: 180, y: 180, color: "yellow" },
+            { x: 192, y: 168, color: "lightgreen" },
+            { x: 205, y: 170, color: "red" },
+            { x: 220, y: 160, color: "blue" },
+
+            // Middle tinsel
+            { x: 40, y: 295, color: "blue" },
+            { x: 55, y: 298, color: "yellow" },
+            { x: 70, y: 300, color: "lightgreen" },
+            { x: 85, y: 305, color: "red" },
+            { x: 100, y: 310, color: "blue" },
+            { x: 115, y: 303, color: "yellow" },
+            { x: 130, y: 303, color: "lightgreen" },
+            { x: 145, y: 293, color: "red" },
+            { x: 160, y: 298, color: "blue" },
+            { x: 175, y: 298, color: "yellow" },
+            { x: 190, y: 305, color: "lightgreen" },
+            { x: 205, y: 303, color: "red" },
+            { x: 220, y: 305, color: "blue" },
+            { x: 235, y: 303, color: "yellow" },
+            { x: 250, y: 295, color: "lightgreen" },
+
+            // Bottom tinsel
+            { x: 5, y: 403, color: "yellow" },
+            { x: 20, y: 405, color: "lightgreen" },
+            { x: 35, y: 410, color: "red" },
+            { x: 50, y: 408, color: "blue" },
+            { x: 65, y: 413, color: "yellow" },
+            { x: 80, y: 408, color: "lightgreen" },
+            { x: 95, y: 405, color: "red" },
+            { x: 110, y: 408, color: "blue" },
+            { x: 125, y: 407, color: "yellow" },
+            { x: 140, y: 405, color: "lightgreen" },
+            { x: 155, y: 408, color: "red" },
+            { x: 170, y: 410, color: "blue" },
+            { x: 185, y: 408, color: "yellow" },
+            { x: 200, y: 403, color: "lightgreen" },
+            { x: 215, y: 410, color: "red" },
+            { x: 230, y: 408, color: "blue" },
+            { x: 245, y: 405, color: "yellow" },
+            { x: 260, y: 410, color: "lightgreen" },
+            { x: 275, y: 407, color: "red" },
+            { x: 290, y: 408, color: "blue" }
+            ];
+
+        lights.forEach(function(item) {
+            const light = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            const colorIndex = colorOrder.indexOf(item.color);
+            light.setAttribute("cx", item.x);
+            light.setAttribute("cy", item.y);
+            light.setAttribute("r", 5);
+            light.setAttribute("fill", item.color);
+            light.style.animationDelay = -(2 - colorIndex * 0.5) + "s";
+            svg.appendChild(light);
+        })
+
+        for (let i = 0; i < 150; i++) {
+            const flake = document.createElement("div");
+            flake.classList.add("snowflake");
+
+            const size = Math.random() * 5 + 2;
+
+            flake.style.width = size + "px";
+            flake.style.height = size + "px";
+            flake.style.left = Math.random() * 100 + "%";
+
+            flake.style.animationDuration = Math.random() * 5 + 5 + "s";
+            flake.style.animationDelay = -Math.random() * 10 + "s";
+
+            snow.appendChild(flake);
+        }
+    </script>
+</body>
+</html>
