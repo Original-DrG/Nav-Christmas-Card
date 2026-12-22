@@ -126,9 +126,6 @@
             25%, 100% {
                 opacity: 0.15;
             }
-/*            26%, 100% {
-                opacity: 0.2;
-            }*/
         }
         .tree svg circle {
             opacity: 0.15;
@@ -246,10 +243,9 @@
             z-index: 20;
         }
         .snowflake {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='white' stroke-width='2.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M50 7 V93 M13 28.5 L87 71.5 M13 71.5 L87 28.5 M39 17 L50 28 L61 17 M39 83 L50 72 L61 83 M16 43.5 L31 39 L27 24 M84 56.5 L69 61 L73 76 M16 56.5 L31 61 L27 76 M84 43.5 L69 39 L73 24'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
             position: absolute;
-            top: -10px;
-            background-color: white;
-            border-radius: 50%;
+            top: -25px;
             animation: snowfall linear infinite;
         }
         @keyframes snowfall {
@@ -456,7 +452,7 @@
             const flake = document.createElement("div");
             flake.classList.add("snowflake");
 
-            const size = Math.random() * 5 + 2;
+            const size = Math.random() * 15 + 10;
 
             flake.style.width = size + "px";
             flake.style.height = size + "px";
