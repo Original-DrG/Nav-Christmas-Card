@@ -250,10 +250,10 @@
         }
         @keyframes snowfall {
             from {
-                transform: translateY(0);
+                transform: translateY(0) rotate(0deg);
             }
             to {
-                transform: translateY(110vh);
+                transform: translateY(110vh) rotate(var(--spin, 360deg));
             }
         }
 
@@ -453,7 +453,8 @@
             flake.classList.add("snowflake");
 
             const size = Math.random() * 15 + 10;
-
+            
+            flake.style.setProperty("--spin", `${(Math.random() - 0.5) * 14400 / size}deg`);
             flake.style.width = size + "px";
             flake.style.height = size + "px";
             flake.style.left = Math.random() * 100 + "%";
